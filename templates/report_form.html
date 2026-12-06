@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Report {{kind}} item{% endblock %}{% block content %}
+{% macro err(n) %}{% if errors.get(n) %}<p class="err" id="e-{{n}}">{{ errors[n] }}</p>{% endif %}{% endmacro %}
+<h1>Report a {{ kind }} item</h1>
+<p class="meta">{{ "Tell us what you lost and where you last had it." if kind=='lost' else "Tell us what you found and where it is now." }} We'll look for matches as soon as you save.</p>
+<form class="card grid2" method="post" novalidate>
+<div class="full"><label for="item_name">Item name</label><input id="item_name" name="item_name" value="{{ form.item_name }}" placeholder="e.g. Navy backpack" class="{{ 'bad' if errors.item_name }}">{{ err('item_name') }}</div>
+<div><label for="category">Category</label><select id="category" name="category" class="{{ 'bad' if errors.category }}"><option value="">Choose…</option>{% for c in categories %}<option {{ 'selected' if form.category==c }}>{{c}}</option>{% endfor %}</select>{{ err('category') }}</div>
+<div><label for="color">Main color</label><select id="color" name="color" class="{{ 'bad' if errors.color }}"><option value="">Choose…</option>{% for c in colors %}<option {{ 'selected' if form.color==c }}>{{c}}</option>{% endfor %}</select>{{ err('color') }}</div>
+<div class="full"><label for="description">Description <span class="hint">brand, size, marks, stickers, contents</span></label><textarea id="description" name="description" class="{{ 'bad' if errors.description }}">{{ form.description }}</textarea>{{ err('description') }}</div>
+<div><label for="location">{{ 'Where you lost it' if kind=='lost' else 'Where you found it' }}</label><input id="location" name="location" value="{{ form.location }}" placeholder="e.g. Library, 2nd floor" class="{{ 'bad' if errors.location }}">{{ err('location') }}</div>
+<div><label for="date">{{ 'Date lost' if kind=='lost' else 'Date found' }}</label><input id="date" type="date" name="date" max="{{ today }}" value="{{ form.date }}" class="{{ 'bad' if errors.date }}">{{ err('date') }}</div>
+<div><label for="contact_name">Your name</label><input id="contact_name" name="contact_name" value="{{ form.contact_name }}" class="{{ 'bad' if errors.contact_name }}">{{ err('contact_name') }}</div>
+<div><label for="contact_email">Contact email</label><input id="contact_email" type="email" name="contact_email" value="{{ form.contact_email }}" class="{{ 'bad' if errors.contact_email }}">{{ err('contact_email') }}</div>
+<div class="full"><label for="verification_detail">{{ 'A detail only you would know' if kind=='lost' else 'Detail kept hidden for ownership checks' }} <span class="hint">optional, never shown publicly</span></label><input id="verification_detail" name="verification_detail" value="{{ form.verification_detail }}"></div>
+<div class="full actions"><button class="btn tag" type="submit">Save {{ kind }} report</button><a class="btn ghost" href="{{ url_for('home') }}">Cancel</a></div></form>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Status dashboard{% endblock %}{% block content %}
+<h1>Report status</h1>
+{% if notes %}<div class="card" style="margin-bottom:20px"><b>Notifications</b><ul class="why">{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul></div>{% endif %}
+<form class="filters" method="get"><input name="q" value="{{ q }}" placeholder="Search item or description" aria-label="Search">
+<select name="kind" aria-label="Type"><option value="">Lost and found</option><option value="lost" {{ 'selected' if kind=='lost' }}>Lost only</option><option value="found" {{ 'selected' if kind=='found' }}>Found only</option></select>
+<select name="status" aria-label="Status"><option value="">Any status</option>{% for s in ['Open','Matched','Pending','Recovered'] %}<option {{ 'selected' if status==s }}>{{s}}</option>{% endfor %}</select>
+<button class="btn" type="submit">Filter</button></form>
+{% if rows %}<div class="card tablewrap"><table><tr><th>Item</th><th>Type</th><th>Category</th><th>Location</th><th>Date</th><th>Status</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.item_name }}</td><td>{{ r.kind|capitalize }}</td><td>{{ r.category }}</td><td>{{ r.location }}</td><td>{{ r.date }}</td><td><span class="pill {{ r.status }}">{{ r.status }}</span></td><td><a href="{{ url_for('matches',kind=r.kind,report_id=r.id) }}">View matches</a></td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">No reports match these filters.</div>{% endif %}{% endblock %}

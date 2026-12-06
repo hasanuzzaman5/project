@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}{% block content %}
+<section class="hero"><div><h1>Lost something on campus? Found something?</h1>
+<p>Describe it once. We compare it against every open report and show you the likeliest matches, with the reasons.</p>
+<div class="actions"><a class="btn tag" href="{{ url_for('report',kind='lost') }}">Report a lost item</a>
+<a class="btn ghost" href="{{ url_for('report',kind='found') }}">Report a found item</a></div></div>
+<ol class="steps"><li><b>Report</b><br><span class="meta">Fill in the lost or found form.</span></li>
+<li><b>Review matches</b><br><span class="meta">See scored matches and why they fit.</span></li>
+<li><b>Verify and claim</b><br><span class="meta">Prove ownership, then collect your item.</span></li></ol></section>
+<div class="stats"><div><b>{{ stats.lost }}</b><span>lost reports</span></div><div><b>{{ stats.found }}</b><span>found reports</span></div><div><b>{{ stats.recovered }}</b><span>items recovered</span></div></div>
+<h2>Latest reports</h2>
+{% if recent %}<div class="tablewrap card"><table><tr><th>Item</th><th>Type</th><th>Location</th><th>Date</th><th>Status</th></tr>
+{% for r in recent %}<tr><td><a href="{{ url_for('matches',kind=r.kind,report_id=r.id) }}">{{ r.item_name }}</a></td><td>{{ r.kind|capitalize }}</td><td>{{ r.location }}</td><td>{{ r.date }}</td><td><span class="pill {{ r.status }}">{{ r.status }}</span></td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">No reports yet. <a href="{{ url_for('report',kind='lost') }}">Report the first item.</a></div>{% endif %}{% endblock %}

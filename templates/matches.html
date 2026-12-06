@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Possible matches{% endblock %}{% block content %}
+<h1>Possible matches</h1>
+<div class="card" style="margin-bottom:24px"><b>Your {{ kind }} report:</b> {{ item.item_name }} <span class="pill {{ item.status }}">{{ item.status }}</span>
+<div class="meta">{{ item.category }} · {{ item.color }} · {{ item.location }} · {{ item.date }}</div><p style="margin:.5em 0 0">{{ item.description }}</p></div>
+{% for m in results %}{% set r = m.report %}{% set band = 'high' if m.score>=70 else ('mid' if m.score>=40 else 'low') %}
+<article class="card match"><div class="score {{band}}" style="--p:{{ m.score }}" role="img" aria-label="Match score {{ m.score }} out of 100"><span>{{ m.score }}</span></div>
+<div><h3 style="margin:0">{{ r.item_name }}</h3><div class="meta">{{ r.category }} · {{ r.color }} · {{ r.location }} · {{ r.date }}</div>
+<p style="margin:.3em 0">{{ r.description }}</p>
+<strong>Why this matches</strong><ul class="why">{% for reason in m.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+{% if band=='low' %}<p class="meta">Low score. This is probably a different item.</p>{% endif %}</div>
+<a class="btn tag" href="{{ url_for('verify', lost_id=(item.id if kind=='lost' else r.id), found_id=(r.id if kind=='lost' else item.id)) }}">This is mine: verify</a></article>
+{% else %}<div class="card empty"><p>No matches yet. We'll check again when new {{ 'found' if kind=='lost' else 'lost' }} reports arrive.</p><a class="btn ghost" href="{{ url_for('dashboard') }}">View all reports</a></div>{% endfor %}{% endblock %}

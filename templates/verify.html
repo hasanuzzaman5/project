@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Verify ownership{% endblock %}{% block content %}
+<h1>Verify ownership</h1><p class="meta">Answer from memory. Staff compare your answers with the finder's notes before releasing the item.</p>
+<div class="pair"><div class="card"><b>Your lost report</b><br>{{ lost.item_name }}<div class="meta">{{ lost.location }} · {{ lost.date }}</div></div>
+<div class="card"><b>Found item</b><br>{{ found.item_name }}<div class="meta">{{ found.location }} · {{ found.date }}</div></div></div>
+<form class="card grid2" method="post">
+<div class="full"><label for="proof">Something only the owner would know</label><textarea id="proof" name="proof" required></textarea></div>
+<div><label for="marks">Marks, scratches or stickers</label><input id="marks" name="marks"></div>
+<div><label for="contents">Contents or accessories</label><input id="contents" name="contents"></div>
+<div class="full actions"><button class="btn tag" type="submit">Send claim</button><a class="btn ghost" href="{{ url_for('matches',kind='lost',report_id=lost.id) }}">Back to matches</a></div></form>{% endblock %}
